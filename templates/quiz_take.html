@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 style="text-align:center; margin-bottom: 25px;">
+    {{ quiz.title }}
+</h1>
+
+<form method="POST">
+
+    {% for q in quiz.questions %}
+        {% set q_index = loop.index0 %}
+        
+        <div style="margin-bottom: 25px; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+            
+            <!-- Counter -->
+            <p style="font-weight: bold; color: #555; margin: 0 0 8px 0;">
+                Question {{ loop.index }} of {{ quiz.questions|length }}
+            </p>
+
+            <!-- Question Text -->
+            <h3 style="margin-top: 5px;">{{ q.question }}</h3>
+
+            <!-- Options -->
+            {% for option in q.options %}
+                <label style="display: block; margin-left: 20px; padding: 4px 0;">
+                    <input type="radio" name="q{{ q_index }}" value="{{ option }}" required>
+                    {{ option }}
+                </label>
+            {% endfor %}
+        </div>
+
+    {% endfor %}
+
+    <button type="submit" class="submit-btn">Submit Quiz</button>
+
+</form>
+
+<style>
+.submit-btn {
+    background: #246a73;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    cursor: pointer;
+    display: block;
+    margin: 30px auto;
+}
+.submit-btn:hover {
+    background: #368f8b;
+}
+</style>
+
+{% endblock %}

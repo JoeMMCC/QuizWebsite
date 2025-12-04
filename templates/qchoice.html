@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Select a Quiz</h1>
+
+<div class="quiz-grid">
+    {% for quiz_name, quiz in quizzes.items() %}
+        <a class="quiz-btn" href="/quiz/{{ quiz_name }}">
+            {{ quiz.title }}
+        </a>
+    {% endfor %}
+</div>
+
+<style>
+    h1 {
+        text-align: center;
+    }
+
+    .quiz-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 20px;
+        margin: 30px auto;      /* centers the grid */
+        max-width: 800px;
+        text-align: center;
+    }
+
+    .quiz-btn {
+        background-color: #368f8b;
+        color: white;
+        padding: 15px;
+        text-decoration: none;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+        display: block;
+    }
+
+    .quiz-btn:hover {
+        background-color: #2a6f73;
+    }
+</style>
+
+{% endblock %}

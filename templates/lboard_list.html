@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 style="text-align:center; margin-bottom: 25px;">Leaderboards</h1>
+
+<div style="max-width: 600px; margin: auto;">
+    <p style="font-size: 18px; text-align:center; margin-bottom: 15px;">
+        Select a quiz to view its leaderboard:
+    </p>
+
+    <ul style="list-style:none; padding:0;">
+        {% for quiz in quizzes %}
+        <li style="margin-bottom: 12px;">
+            <a href="/lboard/{{ quiz }}" 
+               style="
+                    display:block;
+                    background:#246a73;
+                    padding:12px;
+                    color:white;
+                    font-weight:bold;
+                    border-radius:8px;
+                    text-align:center;
+                    text-decoration:none;
+                    transition:0.25s;
+               ">
+                {{ quiz }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

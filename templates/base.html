@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Site</title>
+    <style>
+        nav {
+            background: #246a73;
+            padding: 20px;
+        }
+        nav a {
+            color: #f3dfc1;
+            text-decoration: none;
+            font-weight: bold;
+            background-color: #246a73;
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-right: 15px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #368f8b;
+            color: white;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/qchoice">Quiz Choice</a>
+    <a href="/results">Results</a>
+    <a href="/lboard">Leaderboard</a>
+    <a href="/qcreate">Quiz Creator</a>
+
+    {% if not session.get("user_id") %}
+        <a href="/register">Register</a>
+        <a href="/login">Login</a>
+    {% else %}
+        <span style="color:white; margin-right:10px;">
+            Logged in as {{ session.get("username") }}
+        </span>
+        <a href="/logout">Logout</a>
+    {% endif %}
+</nav>
+
+
+<div>
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

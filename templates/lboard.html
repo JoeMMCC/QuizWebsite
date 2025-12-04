@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ quiz_name }} – Leaderboard</h1>
+
+{% if leaderboard %}
+<table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+    <thead>
+        <tr style="background: #ddd;">
+            <th style="padding: 8px; border: 1px solid #ccc;">Rank</th>
+            <th style="padding: 8px; border: 1px solid #ccc;">User</th>
+            <th style="padding: 8px; border: 1px solid #ccc;">Score</th>
+            <th style="padding: 8px; border: 1px solid #ccc;">Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in leaderboard %}
+        <tr>
+            <td style="padding: 8px; border: 1px solid #ccc;">{{ loop.index }}</td>
+            <td style="padding: 8px; border: 1px solid #ccc;">{{ item.username }}</td>
+            <td style="padding: 8px; border: 1px solid #ccc;">{{ item.score }}/{{ item.total }}</td>
+            <td style="padding: 8px; border: 1px solid #ccc;">{{ item.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<p>No leaderboard data available for this quiz yet.</p>
+{% endif %}
+
+{% endblock %}
